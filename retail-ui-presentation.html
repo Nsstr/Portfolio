@@ -98,8 +98,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg-dark);font-family:var(
 .split .panel-img{flex:0 0 52%;position:relative;overflow:hidden;background:#000}
 .split .panel-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.9;}
 .split .panel-text{
-  flex:1;display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(2.5rem,6vw,5.5rem) clamp(2.5rem,5vw,5rem);
+  flex:1;display:flex;flex-direction:column;justify-content:safe center;
+  padding:max(88px,clamp(2.5rem,6vw,5.5rem)) clamp(2.5rem,5vw,5rem) clamp(2.5rem,6vw,5.5rem);
   background:#18181B;overflow-y:auto;
 }
 .split.reverse .panel-img{order:2}
@@ -195,7 +195,7 @@ h2.slide-title em{
 .slide-container-eco {
   width: 100vw; height: 100vh;
   background: radial-gradient(circle at 50% 50%, #15100F 0%, #09090B 100%); /* Sutil degradación radial con tinte chocolate profundo */
-  padding: 40px 60px;
+  padding: 88px 60px 40px;
   display: flex; flex-direction: column;
   position: relative;
 }
@@ -939,10 +939,11 @@ body::before {
       .phone-device { width: min(100%, 320px); max-width: 100%; height: 100%; margin-inline: auto; }
     }
   </style>
+  <link rel="stylesheet" href="volver.css" />
 </head>
 <body>
+  <a class="pf-back" href="index.html"><span aria-hidden="true">←</span> Portfolio</a>
 
-<a class="back" href="index.html">← Portfolio</a>
 
 <div class="deck" id="deck">
 

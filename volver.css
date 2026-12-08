@@ -1,0 +1,36 @@
+/* Botón para volver al portfolio: el mismo en todos los casos, fijo arriba a la izquierda.
+   Estilo tomado del de Retail UI; el fondo translúcido lo hace legible sobre fotos claras. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');
+
+.pf-back {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: rgba(9, 9, 11, .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: .75rem;
+  line-height: 1;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #d4d4d8;
+  text-decoration: none;
+  transition: color .2s, background-color .2s;
+}
+.pf-back:hover { color: #fff; background: rgba(9, 9, 11, .75); }
+.pf-back:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pf-back span { transition: transform .2s; }
+.pf-back:hover span { transform: translateX(-3px); }
+
+@media (max-width: 767px) {
+  .pf-back { top: 10px; left: 12px; padding: 0 .9rem; font-size: .7rem; }
+}
