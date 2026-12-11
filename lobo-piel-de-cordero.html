@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Piel de cordero: una calavera de lobo disfrazada de oveja que lleva un conejo entre los colmillos. Obra personal de Néstor Tártalo." />
+  <meta name="theme-color" content="#141113" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Néstor Tártalo" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Piel de cordero — Obra personal" />
+  <meta property="og:description" content="El daño que llega de a poco no se siente como daño." />
+  <meta property="og:url" content="https://nestortartalo.vercel.app/lobo-piel-de-cordero.html" />
+  <meta property="og:image" content="https://nestortartalo.vercel.app/imagenes/lobo/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Piel de cordero — Obra personal</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700..900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141113;
+      --paper: #F3EEE9;
+      --dim: #A89DA3;
+      --rule: rgba(243, 238, 233, .22);
+      --accent: #E3A488;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --ui: 'Schibsted Grotesk', system-ui, sans-serif;
+      --head: 'Big Shoulders Display', system-ui, sans-serif;
+      --edge: clamp(18px, 3vw, 40px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--edge); }
+    .folio { display: flex; justify-content: space-between; gap: 16px; font-family: var(--ui); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); border-top: 3px double var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+    h1, h2 { font-family: var(--head); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
+
+    /* Portada */
+    .cover { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: 88px; padding-bottom: 64px; }
+    .cover figure img { width: 100%; height: auto; aspect-ratio: 1455 / 2576; object-fit: cover; border-radius: 6px; box-shadow: 0 40px 90px rgba(0,0,0,.6); }
+    .cover h1 { font-size: clamp(4rem, 11vw, 9.5rem); margin: 22px 0 18px; }
+    .cover .kicker { font-style: italic; color: var(--dim); font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 30ch; }
+    .cover .line { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.2; margin-top: 34px; max-width: 22ch; }
+    .cover .line em { font-style: normal; color: var(--accent); }
+
+    section.block { padding: clamp(64px, 10vh, 110px) 0; }
+    section.block h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin: 24px 0 12px; max-width: 16ch; }
+    .dek { font-style: italic; color: var(--dim); font-size: 1.15rem; margin-bottom: 32px; max-width: 54ch; }
+
+    .cols { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; }
+    .cols p { margin-bottom: 14px; }
+    .cols p:first-child::first-letter { float: left; font-size: 4.2em; line-height: .8; font-weight: 700; padding: 6px 8px 0 0; color: var(--accent); }
+
+    /* Decisiones */
+    .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-top: 1px solid var(--rule); }
+    .choice { padding-top: 16px; }
+    .choice b { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .choice p { font-size: 1.02rem; }
+
+    /* Proceso */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .steps figure img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; filter: saturate(.85); }
+    .steps figure.ok img { filter: none; outline: 1px solid var(--accent); outline-offset: 4px; }
+    .steps-5 { grid-template-columns: repeat(5, 1fr); }
+    .steps figcaption { font-family: var(--ui); font-size: .88rem; color: var(--dim); margin-top: 12px; line-height: 1.45; }
+    .steps figcaption b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 2px; }
+
+    /* Video */
+    .motion { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .motion video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.6); display: block; }
+    .motion p { margin-bottom: 14px; max-width: 52ch; }
+
+    /* Ficha */
+    .sheet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sheet div { padding: 14px 16px 14px 0; }
+    .sheet dt { font-family: var(--ui); font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .sheet dd { font-size: 1rem; margin-top: 4px; }
+
+    .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-family: var(--ui); font-size: .9rem; color: var(--dim); }
+    .end a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    .end a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      body { font-size: 17px; }
+      .cover { grid-template-columns: 1fr; padding-top: 72px; min-height: 0; }
+      .cover figure { max-width: 420px; }
+      .cols { columns: 1; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .sheet { grid-template-columns: 1fr 1fr; }
+      .motion { grid-template-columns: 1fr; }
+      .motion video { max-width: 380px; }
+    }
+    @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="volver.css" />
+</head>
+<body>
+  <a class="pf-back" href="obra-personal.html"><span aria-hidden="true">←</span> Obra personal</a>
+
+  <main class="wrap">
+    <header class="cover">
+      <figure><img src="imagenes/lobo/lobo.webp" alt="Calavera de lobo disfrazada con la piel y la cara de una oveja; entre los colmillos lleva un conejo vivo que come una zanahoria, con una gota de sangre en el lomo" width="1200" height="2128" fetchpriority="high" /></figure>
+      <div>
+        <div class="folio"><span>Obra personal · Nº 02</span><span>Imagen con IA · 2026</span></div>
+        <h1>Piel de<br />cordero</h1>
+        <p class="kicker">Un lobo que ya no tiene carne, pero sigue usando su disfraz.</p>
+        <p class="line">El daño que llega de a poco <em>no se siente como daño.</em></p>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="folio"><span>La mirada</span><span>Por qué esta imagen</span></div>
+      <h2>La maldad no se cansa</h2>
+      <p class="dek">"Un lobo con piel de cordero". Quise ver qué queda del dicho cuando se lo lleva hasta el final.</p>
+      <div class="cols">
+        <p>Del lobo no queda nada más que el hueso. Podría estar en sus últimas horas, o haber perdido la vida en el camino, y aun así sigue haciendo lo mismo. La maldad no tiene límite: dura más que el cuerpo que la sostiene.</p>
+        <p>Encima lleva la piel de una oveja, con su cara, su oreja y su mirada mansa. Es la máscara de buena persona. No se le cayó por descuido: la acomoda y la sostiene a propósito, porque la necesita para seguir con la mentira. Y no hay remordimiento. El ojo mira hacia adelante, tranquilo.</p>
+        <p>Entre los colmillos lleva un conejo. Está herido: una gota de sangre le corre por el lomo. Pero sigue comiendo su zanahoria, como si nada pasara. Es la persona a la que lastiman tan despacio que termina naturalizándolo. Ve qué clase de ser la sostiene y aun así sigue confiando.</p>
+        <p>La imagen no grita. Todo está quieto, limpio, sobre negro. Lo único con color es esa gota roja, y ahí está la historia.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Decisiones</span><span>Lo que define la pieza</span></div>
+      <h2>Cada elemento tiene un motivo</h2>
+      <p class="dek">Partí de una ilustración de Pinterest de un lobo disfrazado. Lo que la hace propia son estas decisiones.</p>
+      <div class="choices">
+        <div class="choice"><b>Un esqueleto, no un lobo</b><p>Sin piel ni pelo, el lobo ya no tiene nada que ganar. Lo único que le queda es seguir haciendo daño.</p></div>
+        <div class="choice"><b>La máscara, mal puesta</b><p>La cara de oveja no alcanza a tapar el hocico. Los colmillos quedan a la vista: el disfraz engaña al que quiere ser engañado.</p></div>
+        <div class="choice"><b>Un conejo tranquilo</b><p>Colgando como una medialuna, mordido, y comiendo igual. La calma de la víctima es lo que más inquieta.</p></div>
+        <div class="choice"><b>Foto de estudio sobre negro</b><p>Pasé de la ilustración a la fotografía para despegarme del original y para que la escena se sienta real, como un objeto que existe.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Proceso</span><span>De la referencia a la imagen final</span></div>
+      <h2>Corregir hasta que diga lo justo</h2>
+      <p class="dek">Cinco momentos de un proceso de muchas vueltas.</p>
+      <div class="steps steps-5">
+        <figure><img src="imagenes/lobo/p1.webp" alt="Primera versión: ilustración pintada de una calavera de lobo con piel de oveja sobre fondo rojo" width="600" height="1063" loading="lazy" /><figcaption><b>1. Pintura</b>Calavera en lugar de lobo. Todavía muy cerca de la ilustración original.</figcaption></figure>
+        <figure><img src="imagenes/lobo/p2.webp" alt="Segunda versión: fotografía realista con fondo rojo y cordones rojos" width="600" height="1063" loading="lazy" /><figcaption><b>2. A fotografía</b>Realista para despegarme del original. Pero el cráneo no se leía como lobo.</figcaption></figure>
+        <figure><img src="imagenes/lobo/p3.webp" alt="Tercera versión: fondo negro, cara de oveja puesta sobre la calavera como máscara" width="600" height="1063" loading="lazy" /><figcaption><b>3. La máscara</b>Fondo negro, colmillos largos y la cara de oveja puesta encima. Ahí apareció el disfraz.</figcaption></figure>
+        <figure><img src="imagenes/lobo/p4.webp" alt="Cuarta versión: piel hecha de retazos cosidos" width="600" height="1063" loading="lazy" /><figcaption><b>4. Retazos</b>Probé pieles cosidas de varias víctimas. Quedó como tela y lo descarté.</figcaption></figure>
+        <figure class="ok"><img src="imagenes/lobo/lobo.webp" alt="Versión final con el conejo entre los colmillos" width="1200" height="2128" loading="lazy" /><figcaption><b>5. El conejo</b>Lo dibujé en un papel para mostrar la pose. Con ese boceto como guía salió la versión final.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Ficha</span><span>Datos de la pieza</span></div>
+      <dl class="sheet">
+        <div><dt>Imagen</dt><dd>Kling Image 4.0</dd></div>
+        <div><dt>Edición del conejo</dt><dd>Gemini (Nano Banana), a partir de un boceto propio</dd></div>
+        <div><dt>Formato</dt><dd>Vertical 9:16, ampliada a 4K</dd></div>
+      </dl>
+    </section>
+
+    <footer class="end">
+      <span>Néstor Tártalo · Diseño y comunicación</span>
+      <a href="obra-personal.html">Volver a Obra personal →</a>
+    </footer>
+  </main>
+</body>
+</html>

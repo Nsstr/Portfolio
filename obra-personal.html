@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Obra personal de Néstor Tártalo: imágenes conceptuales que antes dibujaba, después hacía en fotomontaje y hoy hace con IA." />
+  <meta name="theme-color" content="#141113" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Néstor Tártalo" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Obra personal — Néstor Tártalo" />
+  <meta property="og:description" content="Ideas que antes dibujaba, después montaba y hoy dirijo con IA." />
+  <meta property="og:url" content="https://nestortartalo.vercel.app/obra-personal.html" />
+  <meta property="og:image" content="https://nestortartalo.vercel.app/imagenes/lobo/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Obra personal — Néstor Tártalo</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700..900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141113;
+      --paper: #F3EEE9;
+      --dim: #A89DA3;
+      --rule: rgba(243, 238, 233, .22);
+      --accent: #E3A488;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --ui: 'Schibsted Grotesk', system-ui, sans-serif;
+      --head: 'Big Shoulders Display', system-ui, sans-serif;
+      --edge: clamp(18px, 3vw, 40px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--edge); }
+    .folio { display: flex; justify-content: space-between; gap: 16px; font-family: var(--ui); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); border-top: 3px double var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+    h1, h2 { font-family: var(--head); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
+
+    /* Portada */
+    .cover { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: 88px; padding-bottom: 64px; }
+    .cover figure img { width: 100%; height: auto; aspect-ratio: 1455 / 2576; object-fit: cover; border-radius: 6px; box-shadow: 0 40px 90px rgba(0,0,0,.6); }
+    .cover h1 { font-size: clamp(4rem, 11vw, 9.5rem); margin: 22px 0 18px; }
+    .cover .kicker { font-style: italic; color: var(--dim); font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 30ch; }
+    .cover .line { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.2; margin-top: 34px; max-width: 22ch; }
+    .cover .line em { font-style: normal; color: var(--accent); }
+
+    section.block { padding: clamp(64px, 10vh, 110px) 0; }
+    section.block h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin: 24px 0 12px; max-width: 16ch; }
+    .dek { font-style: italic; color: var(--dim); font-size: 1.15rem; margin-bottom: 32px; max-width: 54ch; }
+
+    .cols { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; }
+    .cols p { margin-bottom: 14px; }
+    .cols p:first-child::first-letter { float: left; font-size: 4.2em; line-height: .8; font-weight: 700; padding: 6px 8px 0 0; color: var(--accent); }
+
+    /* Decisiones */
+    .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-top: 1px solid var(--rule); }
+    .choice { padding-top: 16px; }
+    .choice b { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .choice p { font-size: 1.02rem; }
+
+    /* Proceso */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .steps figure img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; filter: saturate(.85); }
+    .steps figure.ok img { filter: none; outline: 1px solid var(--accent); outline-offset: 4px; }
+    .steps figcaption { font-family: var(--ui); font-size: .88rem; color: var(--dim); margin-top: 12px; line-height: 1.45; }
+    .steps figcaption b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 2px; }
+
+    /* Video */
+    .motion { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .motion video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.6); display: block; }
+    .motion p { margin-bottom: 14px; max-width: 52ch; }
+
+    /* Ficha */
+    .sheet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sheet div { padding: 14px 16px 14px 0; }
+    .sheet dt { font-family: var(--ui); font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .sheet dd { font-size: 1rem; margin-top: 4px; }
+
+    .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-family: var(--ui); font-size: .9rem; color: var(--dim); }
+    .end a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    .end a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      body { font-size: 17px; }
+      .cover { grid-template-columns: 1fr; padding-top: 72px; min-height: 0; }
+      .cover figure { max-width: 420px; }
+      .cols { columns: 1; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .sheet { grid-template-columns: 1fr 1fr; }
+      .motion { grid-template-columns: 1fr; }
+      .motion video { max-width: 380px; }
+    }
+    @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
+    .intro { padding-top: 110px; padding-bottom: 20px; }
+    .intro h1 { font-size: clamp(4rem, 11vw, 9.5rem); margin: 22px 0 18px; }
+    .intro .kicker { font-style: italic; color: var(--dim); font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 40ch; margin-bottom: 36px; }
+    .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .work { text-decoration: none; display: block; }
+    .work img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; margin-bottom: 14px; transition: transform .35s ease; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+    .work:hover img { transform: translateY(-4px); }
+    .work .n { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .work strong { display: block; font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: 2.2rem; line-height: 1; margin: 6px 0; }
+    .work .d { color: var(--dim); font-style: italic; }
+    .work:hover strong { color: var(--accent); }
+    @media (max-width: 900px) { .works { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .works { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="volver.css" />
+</head>
+<body>
+  <a class="pf-back" href="index.html"><span aria-hidden="true">←</span> Portfolio</a>
+
+  <main class="wrap">
+    <header class="intro">
+      <div class="folio"><span>Obra personal</span><span>Colección · 2026</span></div>
+      <h1>Obra<br />personal</h1>
+      <p class="kicker">Imágenes que no nacen de un encargo, sino de algo que me da vueltas en la cabeza.</p>
+      <div class="cols">
+        <p>Siempre hice este tipo de imágenes. Primero las dibujaba: ideas sobre la muerte, el engaño, lo que cargamos. Después pasé al fotomontaje, recortando y combinando fotos para llegar a escenas que no existían. Hoy las hago con IA.</p>
+        <p>Cambió la herramienta, no el trabajo. La idea, el encuadre, la luz y cada corrección siguen siendo míos: la IA genera y yo decido qué queda y qué no. Cada pieza muestra también el proceso, con los intentos que descarté y por qué.</p>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="folio"><span>Piezas</span><span>Tocá una para ver la mirada y el proceso</span></div>
+      <div class="works">
+        <a class="work" href="lobo-piel-de-cordero.html">
+          <img src="imagenes/lobo/lobo.webp" alt="Calavera de lobo con piel de oveja y un conejo entre los colmillos" width="1200" height="2128" loading="lazy" />
+          <span class="n">Nº 02</span>
+          <strong>Piel de cordero</strong>
+          <span class="d">El daño que llega de a poco no se siente como daño.</span>
+        </a>
+        <a class="work" href="memento-mori.html">
+          <img src="imagenes/memento-mori/memento-mori.webp" alt="Plantas de unos pies sobre tierra con una etiqueta que dice Memento Mori" width="1455" height="2576" loading="lazy" />
+          <span class="n">Nº 01 · Con video</span>
+          <strong>Memento Mori</strong>
+          <span class="d">Todo lo que te estresa queda atrás. No nos llevamos nada.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="end">
+      <span>Néstor Tártalo · Diseño y comunicación</span>
+      <a href="index.html">Volver al portfolio →</a>
+    </footer>
+  </main>
+</body>
+</html>
