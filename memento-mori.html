@@ -70,8 +70,13 @@
     .steps figcaption { font-family: var(--ui); font-size: .88rem; color: var(--dim); margin-top: 12px; line-height: 1.45; }
     .steps figcaption b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 2px; }
 
+    /* Video */
+    .motion { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .motion video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.6); display: block; }
+    .motion p { margin-bottom: 14px; max-width: 52ch; }
+
     /* Ficha */
-    .sheet { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sheet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
     .sheet div { padding: 14px 16px 14px 0; }
     .sheet dt { font-family: var(--ui); font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
     .sheet dd { font-size: 1rem; margin-top: 4px; }
@@ -88,6 +93,8 @@
       .choices { grid-template-columns: 1fr 1fr; }
       .steps { grid-template-columns: 1fr 1fr; }
       .sheet { grid-template-columns: 1fr 1fr; }
+      .motion { grid-template-columns: 1fr; }
+      .motion video { max-width: 380px; }
     }
     @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
   </style>
@@ -120,6 +127,20 @@
     </section>
 
     <section class="block">
+      <div class="folio"><span>En movimiento</span><span>Video vertical · 16 s</span></div>
+      <h2>La misma idea, en video</h2>
+      <p class="dek">Primero el ruido del día. Después, la cámara baja a la tierra.</p>
+      <div class="motion">
+        <video src="imagenes/memento-mori/memento-mori.mp4" poster="imagenes/memento-mori/video-poster.jpg" controls playsinline preload="metadata" width="720" height="1280" aria-label="Video Memento Mori: palabras sobre fondo negro, la cámara avanza a ras del suelo hasta la etiqueta y cierra con No nos llevamos nada"></video>
+        <div>
+          <p>El video arranca con lo que nos ocupa la cabeza: notificaciones, vencimientos, cuotas, planillas, pendientes. Palabras que se apilan rápido sobre negro.</p>
+          <p>Después la cámara avanza a ras de la tierra. Pasa junto al celular, la notebook y la plata, y termina en la etiqueta. El cierre no necesita imagen: <em>no nos llevamos nada.</em></p>
+          <p>El movimiento de cámara lo generé con Kling a partir de la imagen final. El montaje, los textos y los tiempos los programé en Remotion, con la misma tipografía y los mismos colores de este portfolio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
       <div class="folio"><span>Decisiones</span><span>Lo que define la pieza</span></div>
       <h2>Cada elemento tiene un motivo</h2>
       <p class="dek">La idea salió de una imagen de Pinterest. Lo que la hace propia son estas decisiones.</p>
@@ -146,9 +167,10 @@
     <section class="block">
       <div class="folio"><span>Ficha</span><span>Datos de la pieza</span></div>
       <dl class="sheet">
-        <div><dt>Tipo</dt><dd>Arte generativo, pieza personal</dd></div>
-        <div><dt>Herramienta</dt><dd>Kling Image 4.0</dd></div>
-        <div><dt>Formato</dt><dd>Vertical 9:16</dd></div>
+                <div><dt>Imagen</dt><dd>Kling Image 4.0</dd></div>
+        <div><dt>Movimiento</dt><dd>Kling, de imagen a video</dd></div>
+        <div><dt>Montaje</dt><dd>Remotion, programado en código</dd></div>
+        <div><dt>Formato</dt><dd>Vertical 9:16, imagen y video de 16 s</dd></div>
         <div><dt>Tipografía</dt><dd>Big Shoulders Display, compuesta sobre la etiqueta</dd></div>
       </dl>
     </section>
