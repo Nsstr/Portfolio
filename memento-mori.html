@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Memento Mori: pieza de arte generativo de Néstor Tártalo. Unos pies con etiqueta de morgue sobre tierra recién removida. No nos llevamos nada." />
+  <meta name="theme-color" content="#141113" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Néstor Tártalo" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Memento Mori — Arte generativo" />
+  <meta property="og:description" content="Todo lo que nos preocupa queda atrás, desenfocado. No nos llevamos nada." />
+  <meta property="og:url" content="https://nestortartalo.vercel.app/memento-mori.html" />
+  <meta property="og:image" content="https://nestortartalo.vercel.app/imagenes/memento-mori/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Memento Mori — Arte generativo</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700..900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141113;
+      --paper: #F3EEE9;
+      --dim: #A89DA3;
+      --rule: rgba(243, 238, 233, .22);
+      --accent: #E3A488;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --ui: 'Schibsted Grotesk', system-ui, sans-serif;
+      --head: 'Big Shoulders Display', system-ui, sans-serif;
+      --edge: clamp(18px, 3vw, 40px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--edge); }
+    .folio { display: flex; justify-content: space-between; gap: 16px; font-family: var(--ui); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); border-top: 3px double var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+    h1, h2 { font-family: var(--head); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
+
+    /* Portada */
+    .cover { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: 88px; padding-bottom: 64px; }
+    .cover figure img { width: 100%; height: auto; aspect-ratio: 1455 / 2576; object-fit: cover; border-radius: 6px; box-shadow: 0 40px 90px rgba(0,0,0,.6); }
+    .cover h1 { font-size: clamp(4rem, 11vw, 9.5rem); margin: 22px 0 18px; }
+    .cover .kicker { font-style: italic; color: var(--dim); font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 30ch; }
+    .cover .line { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.2; margin-top: 34px; max-width: 22ch; }
+    .cover .line em { font-style: normal; color: var(--accent); }
+
+    section.block { padding: clamp(64px, 10vh, 110px) 0; }
+    section.block h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin: 24px 0 12px; max-width: 16ch; }
+    .dek { font-style: italic; color: var(--dim); font-size: 1.15rem; margin-bottom: 32px; max-width: 54ch; }
+
+    .cols { columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; }
+    .cols p { margin-bottom: 14px; }
+    .cols p:first-child::first-letter { float: left; font-size: 4.2em; line-height: .8; font-weight: 700; padding: 6px 8px 0 0; color: var(--accent); }
+
+    /* Decisiones */
+    .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-top: 1px solid var(--rule); }
+    .choice { padding-top: 16px; }
+    .choice b { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .choice p { font-size: 1.02rem; }
+
+    /* Proceso */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .steps figure img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; filter: saturate(.85); }
+    .steps figure.ok img { filter: none; outline: 1px solid var(--accent); outline-offset: 4px; }
+    .steps figcaption { font-family: var(--ui); font-size: .88rem; color: var(--dim); margin-top: 12px; line-height: 1.45; }
+    .steps figcaption b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 2px; }
+
+    /* Ficha */
+    .sheet { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sheet div { padding: 14px 16px 14px 0; }
+    .sheet dt { font-family: var(--ui); font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .sheet dd { font-size: 1rem; margin-top: 4px; }
+
+    .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-family: var(--ui); font-size: .9rem; color: var(--dim); }
+    .end a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    .end a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      body { font-size: 17px; }
+      .cover { grid-template-columns: 1fr; padding-top: 72px; min-height: 0; }
+      .cover figure { max-width: 420px; }
+      .cols { columns: 1; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .sheet { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="volver.css" />
+</head>
+<body>
+  <a class="pf-back" href="index.html"><span aria-hidden="true">←</span> Portfolio</a>
+
+  <main class="wrap">
+    <header class="cover">
+      <figure><img src="imagenes/memento-mori/memento-mori.webp" alt="Plantas de unos pies sobre tierra recién removida, con una etiqueta de cartón que dice Memento Mori atada a un dedo; detrás, desenfocados, una notebook, un celular, billetes, tarjetas, llaves y un reloj" width="1455" height="2576" fetchpriority="high" /></figure>
+      <div>
+        <div class="folio"><span>Nº 11</span><span>Arte generativo · 2026</span></div>
+        <h1>Memento<br />Mori</h1>
+        <p class="kicker">Pieza personal. Una imagen sobre todo lo que cargamos y lo poco que nos llevamos.</p>
+        <p class="line">Todo lo que te estresa queda atrás, desenfocado. <em>No nos llevamos nada.</em></p>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="folio"><span>La mirada</span><span>Por qué esta imagen</span></div>
+      <h2>Recordá que vas a morir</h2>
+      <p class="dek">Memento mori es una idea vieja. La quise llevar a lo que hoy nos tiene ocupados.</p>
+      <div class="cols">
+        <p>Durante siglos, el recordatorio de la muerte tuvo forma de calavera: aparecía en los cuadros junto a frutas, relojes de arena y monedas, para decir que todo eso se termina. Hoy lo que acumulamos es otra cosa. Notificaciones que no paran, una planilla a medio hacer, facturas, tarjetas, la plata que nunca alcanza.</p>
+        <p>En la imagen todo eso está, pero desenfocado y tirado en la tierra. Lo nítido son los pies y la etiqueta, como las que se atan en la morgue. La escena no muestra a alguien que perdió: muestra a alguien que ya no tiene que resolver nada.</p>
+        <p>La tierra no es cualquiera. Está recién removida, como cuando se prepara para sembrar. Sirve para enterrar y también para que algo crezca. Me interesaba que la imagen quedara en esa duda.</p>
+        <p>No es una imagen para asustar. Es una pausa: mirar lo que nos quita el sueño desde el único lugar donde deja de importar.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Decisiones</span><span>Lo que define la pieza</span></div>
+      <h2>Cada elemento tiene un motivo</h2>
+      <p class="dek">La idea salió de una imagen de Pinterest. Lo que la hace propia son estas decisiones.</p>
+      <div class="choices">
+        <div class="choice"><b>Las plantas, no el empeine</b><p>La planta del pie es clara en casi todas las pieles. Así la persona puede ser cualquiera: no es un retrato, es un lugar al que vamos a llegar todos.</p></div>
+        <div class="choice"><b>A ras del suelo</b><p>La cámara está a pocos centímetros de la tierra. El horizonte corta los pies por la mitad y los dedos quedan contra un cielo pesado.</p></div>
+        <div class="choice"><b>Lo importante, borroso</b><p>El celular, la notebook y la plata se ven chicos y fuera de foco. Lo que parecía urgente pasa a ser fondo.</p></div>
+        <div class="choice"><b>Una etiqueta sin adorno</b><p>Cartón kraft y una palo seco condensada, como un rótulo de archivo. Nada de tipografía solemne: el mensaje es seco a propósito.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Proceso</span><span>De la idea a la imagen final</span></div>
+      <h2>La IA genera, el criterio corrige</h2>
+      <p class="dek">Cuatro pasos hasta que la imagen dijo lo que tenía que decir.</p>
+      <div class="steps">
+        <figure><img src="imagenes/memento-mori/v1.webp" alt="Primer intento: pies vistos desde arriba, con el empeine a la vista" width="292" height="520" loading="lazy" /><figcaption><b>1. La vista equivocada</b>La IA lo entendió como alguien que se mira los pies. Se veía el empeine y se perdía el anonimato.</figcaption></figure>
+        <figure><img src="imagenes/memento-mori/v2.webp" alt="Segundo intento: plantas de los pies vistas desde arriba, con los objetos ordenados" width="720" height="1275" loading="lazy" /><figcaption><b>2. Plantas, pero desde arriba</b>Los objetos quedaban nítidos y ordenados. Parecía una foto de producto.</figcaption></figure>
+        <figure><img src="imagenes/memento-mori/v3.webp" alt="Tercer intento: cámara más baja, pero con un segundo par de pies en el fondo" width="652" height="1280" loading="lazy" /><figcaption><b>3. Más bajo, pero no tanto</b>Mejoró el clima, pero la cámara seguía alta y apareció un segundo par de pies en el fondo.</figcaption></figure>
+        <figure class="ok"><img src="imagenes/memento-mori/v4.webp" alt="Versión final: cámara a ras del suelo, el horizonte corta los pies por la mitad" width="720" height="1275" loading="lazy" /><figcaption><b>4. La perspectiva real</b>Con la cámara a centímetros del suelo, el punto de fuga cae a mitad de los pies. Ahí funcionó. El texto de la etiqueta lo compuse aparte.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="folio"><span>Ficha</span><span>Datos de la pieza</span></div>
+      <dl class="sheet">
+        <div><dt>Tipo</dt><dd>Arte generativo, pieza personal</dd></div>
+        <div><dt>Herramienta</dt><dd>Kling Image 4.0</dd></div>
+        <div><dt>Formato</dt><dd>Vertical 9:16</dd></div>
+        <div><dt>Tipografía</dt><dd>Big Shoulders Display, compuesta sobre la etiqueta</dd></div>
+      </dl>
+    </section>
+
+    <footer class="end">
+      <span>Néstor Tártalo · Diseño y comunicación</span>
+      <a href="index.html">Volver al portfolio →</a>
+    </footer>
+  </main>
+</body>
+</html>
