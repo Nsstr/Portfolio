@@ -100,12 +100,12 @@
     .intro { padding-top: 110px; padding-bottom: 20px; }
     .intro h1 { font-size: clamp(4rem, 11vw, 9.5rem); margin: 22px 0 18px; }
     .intro .kicker { font-style: italic; color: var(--dim); font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 40ch; margin-bottom: 36px; }
-    .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
     .work { text-decoration: none; display: block; }
     .work img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; margin-bottom: 14px; transition: transform .35s ease; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
     .work:hover img { transform: translateY(-4px); }
     .work .n { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .work strong { display: block; font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: 2.2rem; line-height: 1; margin: 6px 0; }
+    .work strong { display: block; font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: 1.8rem; line-height: 1; margin: 6px 0; }
     .work .d { color: var(--dim); font-style: italic; }
     .work:hover strong { color: var(--accent); }
     @media (max-width: 900px) { .works { grid-template-columns: 1fr 1fr; } }
@@ -122,7 +122,7 @@
       <h1>Obra<br />personal</h1>
       <p class="kicker">Imágenes que no nacen de un encargo, sino de algo que me da vueltas en la cabeza.</p>
       <div class="cols">
-        <p>Siempre hice este tipo de imágenes. Primero las dibujaba: ideas sobre la muerte, el engaño, los placeres, lo que cargamos. Después pasé al fotomontaje, recortando y combinando fotos para llegar a escenas que no existían. Hoy las hago con IA.</p>
+        <p>Siempre hice este tipo de imágenes. Primero las dibujaba: ideas sobre la muerte, el engaño, el miedo, los placeres, lo que cargamos. Después pasé al fotomontaje, recortando y combinando fotos para llegar a escenas que no existían. Hoy las hago con IA.</p>
         <p>Cambió la herramienta, no el trabajo. La idea, el encuadre, la luz y cada corrección siguen siendo míos: la IA genera y yo decido qué queda y qué no. Cada pieza muestra también el proceso, con los intentos que descarté y por qué.</p>
       </div>
     </header>
@@ -130,6 +130,12 @@
     <section class="block">
       <div class="folio"><span>Piezas</span><span>Tocá una para ver la mirada y el proceso</span></div>
       <div class="works">
+        <a class="work" href="cuidado.html">
+          <img src="imagenes/cuidado/cuidado.webp" alt="Cuervo con máscara de médico de la peste lanzándose hacia la cámara" width="1200" height="2125" loading="lazy" />
+          <span class="n">Nº 04</span>
+          <strong>Cuidado</strong>
+          <span class="d">El que viene a salvarte también puede venir por vos.</span>
+        </a>
         <a class="work" href="el-placer-tambien-demacra.html">
           <img src="imagenes/placer/placer.webp" alt="Mujer pelirroja recostada sobre la lengua de un lobo gigante" width="1200" height="2125" loading="lazy" />
           <span class="n">Nº 03</span>
